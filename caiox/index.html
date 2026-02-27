@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Fórmula 1</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #e10600;
+}
+
+.quiz-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.pergunta {
+    background: #1c1c1c;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+button {
+    background-color: #e10600;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #ff2e2e;
+}
+
+.resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background: #222;
+    border-radius: 8px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🏎️ Quiz de Fórmula 1</h1>
+
+<div class="quiz-container">
+
+<form id="quizForm">
+
+<div class="pergunta">
+<p>1) Qual piloto tem mais títulos mundiais?</p>
+<input type="radio" name="q1" value="errado"> Ayrton Senna<br>
+<input type="radio" name="q1" value="certo"> Lewis Hamilton<br>
+<input type="radio" name="q1" value="errado"> Max Verstappen<br>
+<input type="radio" name="q1" value="errado"> Fernando Alonso<br>
+</div>
+
+<div class="pergunta">
+<p>2) Qual equipe é conhecida como a mais tradicional da F1?</p>
+<input type="radio" name="q2" value="certo"> Ferrari<br>
+<input type="radio" name="q2" value="errado"> McLaren<br>
+<input type="radio" name="q2" value="errado"> Mercedes<br>
+<input type="radio" name="q2" value="errado"> Red Bull<br>
+</div>
+
+<div class="pergunta">
+<p>3) Em que país fica o circuito de Interlagos?</p>
+<input type="radio" name="q3" value="errado"> Argentina<br>
+<input type="radio" name="q3" value="certo"> Brasil<br>
+<input type="radio" name="q3" value="errado"> Portugal<br>
+<input type="radio" name="q3" value="errado"> Espanha<br>
+</div>
+
+<div class="pergunta">
+<p>4) Quantos pontos recebe o vencedor de uma corrida?</p>
+<input type="radio" name="q4" value="errado"> 18<br>
+<input type="radio" name="q4" value="certo"> 25<br>
+<input type="radio" name="q4" value="errado"> 20<br>
+<input type="radio" name="q4" value="errado"> 30<br>
+</div>
+
+<div class="pergunta">
+<p>5) Qual piloto brasileiro é tricampeão mundial?</p>
+<input type="radio" name="q5" value="errado"> Rubens Barrichello<br>
+<input type="radio" name="q5" value="certo"> Ayrton Senna<br>
+<input type="radio" name="q5" value="errado"> Felipe Massa<br>
+<input type="radio" name="q5" value="errado"> Nelson Piquet Jr.<br>
+</div>
+
+<div class="pergunta">
+<p>6) Qual equipe dominou a era híbrida (2014-2020)?</p>
+<input type="radio" name="q6" value="errado"> Ferrari<br>
+<input type="radio" name="q6" value="certo"> Mercedes<br>
+<input type="radio" name="q6" value="errado"> Red Bull<br>
+<input type="radio" name="q6" value="errado"> Williams<br>
+</div>
+
+<div class="pergunta">
+<p>7) O que significa DRS?</p>
+<input type="radio" name="q7" value="certo"> Sistema de Redução de Arrasto<br>
+<input type="radio" name="q7" value="errado"> Direção Rápida Simples<br>
+<input type="radio" name="q7" value="errado"> Dispositivo de Resfriamento<br>
+<input type="radio" name="q7" value="errado"> Sistema de Reabastecimento<br>
+</div>
+
+<div class="pergunta">
+<p>8) Qual piloto venceu o campeonato de 2021?</p>
+<input type="radio" name="q8" value="errado"> Lewis Hamilton<br>
+<input type="radio" name="q8" value="certo"> Max Verstappen<br>
+<input type="radio" name="q8" value="errado"> Sebastian Vettel<br>
+<input type="radio" name="q8" value="errado"> Charles Leclerc<br>
+</div>
+
+<div class="pergunta">
+<p>9) Qual é a cor tradicional da Ferrari?</p>
+<input type="radio" name="q9" value="errado"> Azul<br>
+<input type="radio" name="q9" value="certo"> Vermelho<br>
+<input type="radio" name="q9" value="errado"> Preto<br>
+<input type="radio" name="q9" value="errado"> Verde<br>
+</div>
+
+<div class="pergunta">
+<p>10) Quantas equipes participam atualmente da F1?</p>
+<input type="radio" name="q10" value="certo"> 10<br>
+<input type="radio" name="q10" value="errado"> 12<br>
+<input type="radio" name="q10" value="errado"> 8<br>
+<input type="radio" name="q10" value="errado"> 15<br>
+</div>
+
+<div class="pergunta">
+<p>11) Qual o nome do circuito da Australia?</p>
+<input type="radio" name="q11" value="errado"> Silverstone<br>
+<input type="radio" name="q11" value="errado"> Red Bull ring<br>
+<input type="radio" name="q11" value="certo"> Albert Park<br>
+<input type="radio" name="q11" value="errado"> Spa-Francorchamps<br>
+</div>
+
+<button type="button" onclick="corrigir()">Finalizar Quiz</button>
+
+</form>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+function corrigir() {
+
+    let totalPerguntas = 11;
+    let acertos = 0;
+    let erros = 0;
+
+    for (let i = 1; i <= totalPerguntas; i++) {
+        let resposta = document.querySelector('input[name="q' + i + '"]:checked');
+        
+        if (resposta) {
+            if (resposta.value === "certo") {
+                acertos++;
+            } else {
+                erros++;
+            }
+        }
+    }
+
+    let pontos = acertos * 10;
+
+    document.getElementById("resultado").innerHTML =
+        "✅ Acertos: " + acertos + "<br>" +
+        "❌ Erros: " + erros + "<br>" +
+        "🏆 Pontos: " + pontos + "<br><br>" +
+        (acertos >= 8 ? "🔥 Você é pica mesmo na F1!" :
+        acertos >= 5 ? "👍 Você entende bem de Fórmula 1!" :
+        "📚 Precisa estudar mais sobre F1!");
+}
+</script>
+
+</body>
+</html>
